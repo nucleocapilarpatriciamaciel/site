@@ -3,6 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Google tag (gtag.js): Google Ads AW-1031654317 + Google Analytics G-X1QYB5KDMF
+     Modo de Consentimento v2: a tag carrega sempre, mas sem cookies até a pessoa clicar em "Aceitar cookies" -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    var c = null; try { c = localStorage.getItem('nucleo_cookie_consent_v1'); } catch(e){}
+    var v = c === 'granted' ? 'granted' : 'denied';
+    gtag('consent', 'default', { ad_storage:v, analytics_storage:v, ad_user_data:v, ad_personalization:v, wait_for_update:500 });
+    gtag('set', 'ads_data_redaction', true);
+    gtag('set', 'url_passthrough', true);
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-1031654317"></script>
+<script>
+  gtag('js', new Date());
+  gtag('config', 'AW-1031654317');
+  gtag('config', 'G-X1QYB5KDMF');
+</script>
 <script>document.documentElement.className += ' js';</script>
 
 <title>Terapia Capilar em São Paulo | Núcleo Capilar Patrícia Maciel</title>
@@ -867,7 +887,7 @@
   </ul>
   <h4>Dados coletados automaticamente</h4>
   <ul>
-    <li><strong>Navegação, somente com o seu consentimento:</strong> páginas visitadas, tempo de visita, tipo de dispositivo e navegador, localização aproximada e origem do acesso (por exemplo, um anúncio), por meio de cookies do Google e da Meta.</li>
+    <li><strong>Navegação, com o seu consentimento:</strong> páginas visitadas, tempo de visita, tipo de dispositivo e navegador, localização aproximada e origem do acesso (por exemplo, um anúncio), por meio de cookies do Google e da Meta.</li>
     <li><strong>Questionário rápido do site:</strong> as respostas ficam apenas no seu navegador. Elas não são enviadas a nós nem a terceiros.</li>
   </ul>
 
@@ -900,7 +920,7 @@
   <p>Quando o tratamento depende do seu consentimento, você pode retirá-lo a qualquer momento, sem prejuízo do que foi feito antes.</p>
 
   <h3 id="pp-cookies">5. Cookies</h3>
-  <p>Cookies são pequenos arquivos guardados no seu navegador. No primeiro acesso, mostramos um aviso para você <strong>aceitar ou recusar</strong> os cookies de análise e de publicidade. Eles só são ativados se você aceitar. Para mudar sua escolha, use o link “Preferências de cookies”, no rodapé do site, ou limpe os cookies nas configurações do seu navegador.</p>
+  <p>Cookies são pequenos arquivos guardados no seu navegador. No primeiro acesso, mostramos um aviso para você <strong>aceitar ou recusar</strong> os cookies de análise e de publicidade. Esses cookies só são gravados se você aceitar. Usamos o Modo de Consentimento do Google: sem o seu aceite, a tag do Google não grava cookies nem identificadores no seu navegador e envia apenas sinais anônimos e agregados (por exemplo, que houve uma visita ou um clique para o WhatsApp), que ajudam a medir os anúncios sem identificar você. Para mudar sua escolha, use o link “Preferências de cookies”, no rodapé do site, ou limpe os cookies nas configurações do seu navegador.</p>
   <div class="table-wrap">
     <table>
       <thead><tr><th scope="col">Cookie / armazenamento</th><th scope="col">Fornecedor</th><th scope="col">Finalidade</th><th scope="col">Duração</th></tr></thead>
@@ -918,7 +938,7 @@
   <p>Compartilhamos dados apenas quando necessário e com parceiros que também devem protegê-los:</p>
   <ul>
     <li><strong>WhatsApp (Meta):</strong> quando você escolhe falar conosco por lá;</li>
-    <li><strong>Google e Meta:</strong> dados de navegação, somente se você aceitar os cookies;</li>
+    <li><strong>Google e Meta:</strong> dados de navegação, se você aceitar os cookies. Sem o aceite, o Google recebe apenas sinais anônimos, sem cookies, e a Meta não recebe nada;</li>
     <li><strong>Profissionais de saúde parceiros:</strong> somente com a sua autorização e quando necessário ao seu cuidado;</li>
     <li><strong>Prestadores de serviço:</strong> contabilidade, sistemas de agenda e hospedagem do site, limitados ao necessário para o serviço;</li>
     <li><strong>Autoridades públicas:</strong> quando exigido por lei ou ordem judicial.</li>
@@ -985,23 +1005,33 @@
   function getConsent(){ try { return localStorage.getItem(CONSENT_KEY); } catch(e){ return null; } }
   function setConsent(v){ try { localStorage.setItem(CONSENT_KEY, v); } catch(e){} }
   var trackersLoaded = false;
+  function grantGoogle(granted){
+    var v = granted ? 'granted' : 'denied';
+    try { gtag('consent', 'update', { ad_storage:v, analytics_storage:v, ad_user_data:v, ad_personalization:v }); } catch(e){}
+  }
   function loadTrackers(){
     if (trackersLoaded) return; trackersLoaded = true;
-    // Google Analytics 4 + Google Ads
-    var g = document.createElement('script'); g.async = true;
-    g.src = 'https://www.googletagmanager.com/gtag/js?id=G-X1QYB5KDMF';
-    document.head.appendChild(g);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function(){ dataLayer.push(arguments); };
-    gtag('consent', 'default', { ad_storage:'granted', analytics_storage:'granted', ad_user_data:'granted', ad_personalization:'granted' });
-    gtag('js', new Date());
-    gtag('config', 'G-X1QYB5KDMF');
-    gtag('config', 'AW-1031654317');
-    // Meta Pixel (apenas PageView — nunca enviar queixas ou respostas do questionário)
+    grantGoogle(true);
+    // Meta Pixel: só carrega após o consentimento (apenas PageView, nunca queixas ou respostas do questionário)
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', '517991158551582');
     fbq('track', 'PageView');
   }
+
+  /* ---------- conversão do Google Ads: contato pelo WhatsApp ---------- */
+  var CONVERSION_ID = 'AW-1031654317/rRNkCJ3E5JMdEK2X9-sD';
+  function trackWhatsAppConversion(origem){
+    try { gtag('event', 'conversion', { send_to: CONVERSION_ID }); } catch(e){}
+    try { gtag('event', 'generate_lead', { method: 'whatsapp', origem: origem }); } catch(e){}
+    try { if (window.fbq && trackersLoaded) fbq('track', 'Contact'); } catch(e){}
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
+    if (!a) return;
+    var origem = a.closest('.float-stack') ? 'botao_flutuante' : a.closest('footer') ? 'rodape' : a.closest('.tx-products') ? 'produto' : 'link';
+    trackWhatsAppConversion(origem);
+  }, true);
+
   try {
     var bar = $('#cookieBar'), policy = $('#politica-de-privacidade'), pToggle = $('#policyToggle');
     var consent = getConsent(), lastOpener = null;
@@ -1017,8 +1047,8 @@
     $('#cookieAccept').addEventListener('click', function(){ setConsent('granted'); hideBar(); loadTrackers(); });
     $('#cookieDeny').addEventListener('click', function(){
       var wasLoaded = trackersLoaded;
-      setConsent('denied'); hideBar();
-      if (wasLoaded) location.reload(); // descarrega scripts já ativos
+      setConsent('denied'); hideBar(); grantGoogle(false);
+      if (wasLoaded) location.reload(); // descarrega o Meta Pixel já ativo
     });
     $('#cookieClose').addEventListener('click', hideBar); // fechar sem escolher = nada é ativado
     pToggle.addEventListener('click', function(){ var open = policy.hidden; setPolicy(open); if (open) policy.focus(); });
@@ -1242,6 +1272,7 @@
         (day ? ' Gostaria de agendar numa ' + day + ',' : ' Ainda não tenho um dia definido,') +
         ' no período da ' + period.toLowerCase() + '.' +
         ' Podem confirmar a disponibilidade?';
+      trackWhatsAppConversion('formulario_agendamento');
       window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     });
   } catch(err){ console.error('[nucleo] booking', err); }
