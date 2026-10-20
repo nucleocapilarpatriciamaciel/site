@@ -23,6 +23,10 @@
   gtag('config', 'AW-1031654317');
   gtag('config', 'G-X1QYB5KDMF');
 </script>
+<!-- Event snippet for Visualização de página conversion page -->
+<script>
+  gtag('event', 'conversion', {'send_to': 'AW-1031654317/rRNkCJ3E5JMdEK2X9-sD'});
+</script>
 <script>document.documentElement.className += ' js';</script>
 
 <title>Terapia Capilar em São Paulo | Núcleo Capilar Patrícia Maciel</title>
@@ -1018,10 +1022,8 @@
     fbq('track', 'PageView');
   }
 
-  /* ---------- conversão do Google Ads: contato pelo WhatsApp ---------- */
-  var CONVERSION_ID = 'AW-1031654317/rRNkCJ3E5JMdEK2X9-sD';
+  /* ---------- evento de contato pelo WhatsApp (Google Analytics + Meta) ---------- */
   function trackWhatsAppConversion(origem){
-    try { gtag('event', 'conversion', { send_to: CONVERSION_ID }); } catch(e){}
     try { gtag('event', 'generate_lead', { method: 'whatsapp', origem: origem }); } catch(e){}
     try { if (window.fbq && trackersLoaded) fbq('track', 'Contact'); } catch(e){}
   }
